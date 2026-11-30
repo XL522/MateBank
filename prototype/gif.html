@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GIF 动图库 · MateBank</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/gifs.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-page="gif">
+  <header id="site-header"></header>
+  <main id="main" class="shell">
+    <section class="intro">
+      <h1>GIF 动图库</h1>
+      <p class="source">来源 GIPHY</p>
+    </section>
+    <form id="search-form" class="toolbar" novalidate>
+      <div class="field">
+        <label for="keyword">GIF 关键词</label>
+        <input id="keyword" type="search" placeholder="例如 cat、dance、猫" aria-describedby="search-feedback">
+      </div>
+      <button class="primary" type="submit">搜索</button>
+      <button type="button" id="trending" hidden>返回热门</button>
+    </form>
+    <p id="search-feedback" class="feedback" role="status"></p>
+    <section class="section" aria-labelledby="list-title">
+      <h2 id="list-title"></h2>
+      <p id="list-status" class="feedback" role="status"></p>
+      <button type="button" id="list-retry" hidden>重试</button>
+      <div id="gallery" class="media-grid"></div>
+      <div class="more"><button type="button" id="load-more" hidden>加载更多</button></div>
+    </section>
+  </main>
+</body>
+</html>
