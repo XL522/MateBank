@@ -1,0 +1,13 @@
+<%@ page pageEncoding="UTF-8" %>
+<header id="site-header">
+  <nav class="nav shell" aria-label="主导航">
+    <a class="brand" href="${pageContext.request.contextPath}/">MateBank</a>
+    <div class="nav-links">
+      <a href="${pageContext.request.contextPath}/" ${requestScope.page eq 'home' ? 'aria-current="page"' : ''}>首页</a>
+      <a href="${pageContext.request.contextPath}/photo" ${requestScope.page eq 'photo' ? 'aria-current="page"' : ''}>图片素材库</a>
+      <a href="${pageContext.request.contextPath}/gif" ${requestScope.page eq 'gif' ? 'aria-current="page"' : ''}>GIF 动图库</a>
+      <a href="${pageContext.request.contextPath}/meme" ${requestScope.page eq 'meme' ? 'aria-current="page"' : ''}>表情包制作</a>
+      <a href="${pageContext.request.contextPath}/joke" ${requestScope.page eq 'joke' ? 'aria-current="page"' : ''}>趣味文案</a>
+    </div>
+  </nav>
+</header>

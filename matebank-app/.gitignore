@@ -1,0 +1,16 @@
+/target/
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+*.iml
+*.ipr
+*.iws
+/.env
+/.env.*
+!/.env.example
+*.local.properties
+credentials.json
+/setenv.bat
+/setenv.sh
