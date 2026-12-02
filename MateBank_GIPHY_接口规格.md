@@ -7,9 +7,9 @@
 | 热门 | https://api.giphy.com/v1/gifs/trending | api_key、limit=12、offset |
 | 搜索 | https://api.giphy.com/v1/gifs/search | api_key、q、limit=12、offset |
 
-页面使用配置的客户端 GIPHY_API_KEY。q 去除首尾空白后不能为空。首次进入、提交新搜索、返回热门均从 offset=0 开始。没有配置时显示模块不可用。
+页面使用配置的客户端 GIPHY_API_KEY。页面启动时通过 `GET /api/gifs/config` 从服务端环境变量取得该客户端 Key；接口只返回 GIPHY 客户端 Key，不返回其他凭据。q 去除首尾空白后不能为空。首次进入、提交新搜索、返回热门均从 offset=0 开始。没有配置时显示模块不可用。
 
-响应读取 data、pagination 和 meta。前端适配为 items、hasMore、nextOffset。每条卡片包含 id、title、sourceUrl（作品 url）、previewUrl（动态图 rendition，例如 images.fixed_width.url）和 originalUrl（images.original.url）。URL 值原样使用，按上游顺序渲染并显示 GIPHY 来源标识。
+响应读取 data、pagination 和 meta。前端适配为 items、hasMore、nextOffset。每条卡片包含 id、title、sourceUrl（作品 url）、previewUrl（动态图 rendition，例如 images.fixed_width.url）和 originalUrl（images.original.url）。URL 值原样使用，按上游顺序渲染并显示 GIPHY 来源标识。GIPHY 热门列表的 offset 上限为 499，搜索为 4999；到达上限时隐藏加载更多。
 
 示例：offset=0、count=12、total_count=30 时，nextOffset=12、hasMore=true。下一页偏移使用返回的 offset + count。空批次或达到结果总数、接口分页上限时，hasMore=false、nextOffset=null。
 
