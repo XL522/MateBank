@@ -11,7 +11,7 @@
   <main id="main" class="shell">
     <section class="intro">
       <h1>图片素材库</h1>
-      <p class="source">本地演示 · 来源 Unsplash</p>
+      <p class="source">来源 Unsplash</p>
     </section>
     <form id="search-form" class="toolbar" novalidate>
       <div class="field">
