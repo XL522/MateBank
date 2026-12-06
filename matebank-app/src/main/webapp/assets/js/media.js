@@ -1,7 +1,12 @@
 import { byId, node, status } from "./ui.js";
 import { createGallery } from "./gallery.js";
 
-export function mediaCard(item, library, downloadItem, { libraryUrl = "", showOriginal = false } = {}) {
+export function mediaCard(item, library, downloadItem, {
+  libraryUrl = "",
+  showOriginal = false,
+  downloadProgressMessage = "",
+  creditPrefix = "",
+} = {}) {
   const title = item.title || item.altText || (item.originalUrl ? "GIF 动图" : "图片素材");
   const card = node("article", { class: "media-card" });
   const source = node("a", {
@@ -17,11 +22,10 @@ export function mediaCard(item, library, downloadItem, { libraryUrl = "", showOr
       ? node("a", { href: item.photographerUrl, target: "_blank", rel: "noopener" }, item.photographerName)
       : item.photographerName, " · ");
   }
-  if (libraryUrl) {
-    credit.append("来源 ", node("a", { href: libraryUrl, target: "_blank", rel: "noopener" }, library));
-  } else {
-    credit.append(library);
-  }
+  if (creditPrefix) credit.append(creditPrefix);
+  credit.append(libraryUrl
+    ? node("a", { href: libraryUrl, target: "_blank", rel: "noopener" }, library)
+    : library);
   const actions = node("div", { class: "actions" });
   const button = node("button", { type: "button", "aria-label": `下载 ${title}` }, "下载");
   const feedback = node("p", { class: "feedback", role: "status" });
@@ -31,12 +35,15 @@ export function mediaCard(item, library, downloadItem, { libraryUrl = "", showOr
   if (original && showOriginal) original.removeAttribute("hidden");
 
   button.addEventListener("click", async () => {
+    if (button.disabled) return;
     button.disabled = true;
+    if (downloadProgressMessage) status(feedback, downloadProgressMessage);
     try {
       const available = await downloadItem(item);
       if (original && !showOriginal) original.hidden = available !== false;
       if (available === false && original) {
         status(feedback, "直接下载受限，可打开原始 GIF 后保存。", "error");
+
       } else {
         status(feedback, "已发起下载");
       }

@@ -1,6 +1,6 @@
 import { byId, status } from "./ui.js";
 
-export function createGallery({ firstPage, getBatch, renderCard, emptyText }) {
+export function createGallery({ firstPage, getBatch, renderCard, emptyText, getErrorMessage }) {
   const gallery = byId("gallery");
   const more = byId("load-more");
   const retry = byId("list-retry");
@@ -36,9 +36,10 @@ export function createGallery({ firstPage, getBatch, renderCard, emptyText }) {
       retry.onclick = () => load(page, trigger);
       retry.hidden = false;
       const fallback = append ? "加载更多失败，已保留当前结果。" : "加载失败，请重试。";
-      const message = error?.userMessage
-        ? `${error.userMessage}${append ? " 已保留当前结果。" : ""}`
-        : fallback;
+      const message = getErrorMessage?.(error, append)
+        || (error?.userMessage
+          ? `${error.userMessage}${append ? " 已保留当前结果。" : ""}`
+          : fallback);
       status(feedback, message, "error");
     } finally {
       if (request === version) {

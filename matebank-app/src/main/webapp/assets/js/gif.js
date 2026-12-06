@@ -14,5 +14,6 @@ initMedia({
   renderCard: (item) => mediaCard(item, "GIPHY", downloadGif, {
     libraryUrl: "https://giphy.com/",
     showOriginal: true,
+    creditPrefix: "来源 ",
   }),
 });
