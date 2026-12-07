@@ -11,7 +11,7 @@
   <main id="main" class="shell">
     <section class="intro">
       <h1>GIF 动图库</h1>
-      <p class="source">本地演示 · 来源 GIPHY</p>
+      <p class="source">实时数据 · Powered by <a href="https://giphy.com/" target="_blank" rel="noopener">GIPHY</a></p>
     </section>
     <form id="search-form" class="toolbar" novalidate>
       <div class="field">

@@ -36,7 +36,11 @@ export function createGallery({ firstPage, getBatch, renderCard, emptyText, getE
       retry.onclick = () => load(page, trigger);
       retry.hidden = false;
       const fallback = append ? "加载更多失败，已保留当前结果。" : "加载失败，请重试。";
-      status(feedback, getErrorMessage?.(error, append) || fallback, "error");
+      const message = getErrorMessage?.(error, append)
+        || (error?.userMessage
+          ? `${error.userMessage}${append ? " 已保留当前结果。" : ""}`
+          : fallback);
+      status(feedback, message, "error");
     } finally {
       if (request === version) {
         loading = false;

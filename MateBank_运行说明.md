@@ -1,6 +1,6 @@
 # MateBank 运行说明 v0.1
 
-当前工作目录包含静态原型、PRD 和接口规格，未发现 pom.xml。今天可以运行原型。完整项目步骤适用于 Maven 骨架和模块代码交付后，构建与部署尚未实跑。
+当前仓库包含静态原型和 `matebank-app/` Maven WAR 骨架。GIF 模块已接入真实 GIPHY，其余模块仍使用本地演示数据；构建、部署和真实 Key 联调需在 `matebank-app/` 中执行。
 
 ## 1. 打开静态原型
 
@@ -8,7 +8,7 @@
 
 ## 2. 准备完整项目
 
-准备 JDK 17、Maven 3.9.x 和 Tomcat 10.1.x。将终端切换到包含 pom.xml 的项目根目录。在 Windows PowerShell 检查版本并构建：
+准备 JDK 17、Maven 3.9.x 和 Tomcat 10.1.x。将终端切换到包含 pom.xml 的 `matebank-app/` 目录。在 Windows PowerShell 检查版本并构建：
 
 ~~~powershell
 java -version
@@ -20,7 +20,7 @@ mvn -version 显示的 Java 版本应为 17。构建成功后确认存在 target
 
 ## 3. 配置 Key 并启动 Tomcat
 
-三个 Key 可来自不同组员，JokeAPI 无需 Key。用配置值所在的同一个 PowerShell 启动 Tomcat。下方使用掩码提示录入，避免把真实值写进命令历史。PowerShell 会将值以环境变量传给 Tomcat。替换 Tomcat 安装目录后执行：
+三个 Key 可来自不同组员，JokeAPI 无需 Key。GIF 模块只使用 `GIPHY_API_KEY`，由 `GifConfigServlet` 从 Tomcat 进程环境变量读取；其他模块的 Key 可以暂时留空。用配置值所在的同一个 PowerShell 启动 Tomcat。下方使用掩码提示录入，避免把真实值写进命令历史。PowerShell 会将值以环境变量传给 Tomcat。替换 Tomcat 安装目录后，在 `matebank-app/` 中执行：
 
 ~~~powershell
 $tomcatDir = 'C:\tools\apache-tomcat-10.1'

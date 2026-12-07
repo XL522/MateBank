@@ -1,7 +1,12 @@
 import { byId, node, status } from "./ui.js";
 import { createGallery } from "./gallery.js";
 
-export function mediaCard(item, library, downloadItem, { libraryUrl, downloadProgressMessage } = {}) {
+export function mediaCard(item, library, downloadItem, {
+  libraryUrl = "",
+  showOriginal = false,
+  downloadProgressMessage = "",
+  creditPrefix = "",
+} = {}) {
   const title = item.title || item.altText || (item.originalUrl ? "GIF 动图" : "图片素材");
   const card = node("article", { class: "media-card" });
   const source = node("a", {
@@ -17,6 +22,7 @@ export function mediaCard(item, library, downloadItem, { libraryUrl, downloadPro
       ? node("a", { href: item.photographerUrl, target: "_blank", rel: "noopener" }, item.photographerName)
       : item.photographerName, " · ");
   }
+  if (creditPrefix) credit.append(creditPrefix);
   credit.append(libraryUrl
     ? node("a", { href: libraryUrl, target: "_blank", rel: "noopener" }, library)
     : library);
@@ -26,6 +32,7 @@ export function mediaCard(item, library, downloadItem, { libraryUrl, downloadPro
   const original = item.originalUrl ? node("a", {
     href: item.originalUrl, target: "_blank", rel: "noopener", class: "action", hidden: "",
   }, "打开原始 GIF") : null;
+  if (original && showOriginal) original.removeAttribute("hidden");
 
   button.addEventListener("click", async () => {
     if (button.disabled) return;
@@ -33,7 +40,7 @@ export function mediaCard(item, library, downloadItem, { libraryUrl, downloadPro
     if (downloadProgressMessage) status(feedback, downloadProgressMessage);
     try {
       const available = await downloadItem(item);
-      if (original) original.hidden = available !== false;
+      if (original && !showOriginal) original.hidden = available !== false;
       if (available === false && original) {
         status(feedback, "直接下载受限，可打开原始 GIF 后保存。", "error");
 
