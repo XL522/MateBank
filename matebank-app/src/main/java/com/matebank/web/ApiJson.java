@@ -2,6 +2,7 @@ package com.matebank.web;
 
 import java.io.IOException;
 import java.util.Map;
+import java.util.Collections;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -14,7 +15,7 @@ final class ApiJson {
     }
 
     static void success(HttpServletResponse response, Object data) throws IOException {
-        write(response, 200, Map.of("data", data));
+        write(response, 200, Collections.singletonMap("data", data));
     }
 
     static void error(HttpServletResponse response, int status, String code, String message) throws IOException {

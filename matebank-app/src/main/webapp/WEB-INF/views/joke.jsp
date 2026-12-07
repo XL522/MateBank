@@ -11,7 +11,7 @@
   <main id="main" class="shell">
     <section class="intro">
       <h1>趣味文案</h1>
-      <p class="source">本地演示 · JokeAPI 分类示例 · 英文原文</p>
+      <p class="source">JokeAPI · 随机英文笑话</p>
     </section>
     <section class="panel joke-panel" aria-label="英文笑话">
       <div class="toolbar">
