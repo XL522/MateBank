@@ -11,7 +11,7 @@
   <main id="main" class="shell">
     <section class="intro">
       <h1>表情包制作</h1>
-      <p class="source">本地演示 · 模板来源 Imgflip</p>
+      <p class="source">模板来源 Imgflip</p>
     </section>
     <div class="studio">
       <section aria-labelledby="list-title">
@@ -25,9 +25,8 @@
         <h2 id="editor-title">编辑表情包</h2>
         <p id="selection" class="muted" role="status">尚未选择模板</p>
         <form id="meme-form" novalidate>
-          <div class="field"><label for="top-text">顶部文字</label><textarea id="top-text" rows="2" maxlength="120"></textarea></div>
-          <div class="field"><label for="bottom-text">底部文字</label><textarea id="bottom-text" rows="2" maxlength="120"></textarea></div>
-          <p id="meme-hint" class="muted">至少填写一处。接入正式生成服务后，成品可能公开访问，请勿填写敏感信息。</p>
+          <div id="meme-fields"></div>
+          <p id="meme-hint" class="muted">至少填写一处。持有链接的人可以查看成品，请勿填写敏感信息。</p>
           <button id="generate" type="submit" class="primary" aria-describedby="meme-hint">生成表情包</button>
         </form>
         <p id="meme-feedback" class="feedback" role="status"></p>
