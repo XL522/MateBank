@@ -7,4 +7,8 @@ public final class ApiConfig {
     public static String unsplashAccessKey() {
         return System.getenv("UNSPLASH_ACCESS_KEY");
     }
+
+    public static String imgflipApiKey() {
+        return System.getenv("IMGFLIP_API_KEY");
+    }
 }
